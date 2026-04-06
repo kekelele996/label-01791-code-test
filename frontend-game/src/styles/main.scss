@@ -1,0 +1,199 @@
+// 变量定义
+$color-primary: #1a1a2e;
+$color-secondary: #16213e;
+$color-accent: #e94560;
+$color-text: #eaeaea;
+$color-success: #4ecca3;
+$color-warning: #ffc107;
+$color-danger: #ff6b6b;
+
+$font-pixel: 'Press Start 2P', 'Courier New', monospace;
+$font-main: 'Courier New', monospace;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+$shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+
+// 全局重置
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: $color-primary;
+  font-family: $font-main;
+  color: $color-text;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+}
+
+// 按钮样式
+.btn {
+  font-family: $font-pixel;
+  font-size: 12px;
+  padding: $spacing-md $spacing-lg;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &--primary {
+    background: $color-accent;
+    color: $color-text;
+
+    &:hover {
+      background: lighten($color-accent, 10%);
+    }
+  }
+
+  &--secondary {
+    background: $color-secondary;
+    color: $color-text;
+    border: 2px solid $color-accent;
+
+    &:hover {
+      background: $color-accent;
+    }
+  }
+
+  &--success {
+    background: $color-success;
+    color: $color-primary;
+
+    &:hover {
+      background: lighten($color-success, 10%);
+    }
+  }
+
+  &--warning {
+    background: $color-warning;
+    color: $color-primary;
+
+    &:hover {
+      background: lighten($color-warning, 10%);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+// 卡片样式
+.card {
+  background: rgba($color-secondary, 0.9);
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  box-shadow: $shadow-lg;
+  border: 1px solid rgba($color-accent, 0.3);
+}
+
+// 标题样式
+.title {
+  font-family: $font-pixel;
+  color: $color-accent;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+
+  &--lg {
+    font-size: 32px;
+  }
+
+  &--md {
+    font-size: 20px;
+  }
+
+  &--sm {
+    font-size: 14px;
+  }
+}
+
+// 动画
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-accent;
+  border-radius: $radius-sm;
+}
